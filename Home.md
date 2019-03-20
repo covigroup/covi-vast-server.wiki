@@ -1,0 +1,144 @@
+# Covi VAST 서버 가이드
+
+- VAST 3.0을 지원하는 미디어 플레이어를 위한 가이드입니다.
+
+- Covi SDK를 사용하지 않는 VAST 서버와 직접 연동하는 방식입니다.
+
+
+
+## 1. 요청 방향
+
+- 매체사 -> Covi VAST 서버
+
+
+
+## 2. 요청 주소
+
+| Url                                                  | 요청방식 |
+| ---------------------------------------------------- | -------- |
+| http://covi-plat-vast.beta.covi.co.kr/vast/vast.covi | GET      |
+
+
+
+## 3. 요청 변수
+
+| 이름     | 타입   | 설명                                                         |
+| -------- | ------ | ------------------------------------------------------------ |
+| type     | String | 2가지 타입을 지원합니다.<br><font color="blue">dev</font> - 개발버전<br><font color="blue">prod</font> - 운영버전. 개발버전 테스트 완료 후 승인 절차를 걸쳐 승인 완료 후 사용해야 합니다. |
+| pcode    | String | 매체사 코드 값을 지정합니다.<br>매체사 코드 값은 담당자에게 문의하세요. |
+| category | String | 매체사의 카테고리 코드 값을 지정합니다.                      |
+
+
+
+## 4. 응답 데이터 포맷
+
+- XML (VAST 3.0)
+
+- 추가 속성 설명
+
+```xml
+<VAST version="3.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <Ad>
+        <InLine>
+            ...
+            <!-- 1. 네이티브 아이템 -->
+            <Extensions>
+                <Extension type="native_item">
+                    <NativeItem attr="logo"></NativeItem>
+                    <NativeItem attr="name"></NativeItem>
+                    <NativeItem attr="title"></NativeItem>
+                    <NativeItem attr="ad_channel"></NativeItem>
+                    <NativeItem attr="ad_identity"></NativeItem>
+                    <NativeItem attr="body_copy"></NativeItem>
+                    <NativeItem attr="thumbnail"></NativeItem>
+                    <NativeItem attr="sub_copy"></NativeItem>
+                    <NativeItem attr="landing_button"></NativeItem>
+                </Extension>
+            </Extensions>
+            
+            <!-- 2. 비디오 재생 방법에 따른 URL -->
+            <Extension type="play_type">
+                <Tracking event="atp"></Tracking>
+                <Tracking event="ctp"></Tracking>
+            </Extension>
+        </InLine>
+    </Ad>
+</VAST>
+```
+
+1. 네이티브 아이템
+
+| 이름           | 타입   | 설명                                                         |
+| -------------- | ------ | ------------------------------------------------------------ |
+| logo           | String | 광고주(브랜드) 및 IP사업자 등의 로고 URL                     |
+| name           | String | 광고주 및 IP사업자 등의 명칭                                 |
+| title          | String | 콘텐츠 제목                                                  |
+| ad_channel     | String | 네이티브 광고 상품 지면에 포스팅 되었음을 표기하는 요소. 사용 여부 (Y, N) |
+| ad_identity    | String | logo와 name이 광고임을 표기하는 요소. 사용 여부 (Y, N)       |
+| body_copy      | String | 콘텐츠에 대한 포스팅 내용                                    |
+| thumbnail      | String | 동영상 재생 전 포스터                                        |
+| sub_copy       | String | 콘텐츠 제목의 부제 또는 포스팅 내용외 추가 코멘트            |
+| landing_button | String | 랜딩 요소 사용 여부 (Y, N)                                   |
+
+2. 비디오 재생 방법에 따른 Url
+
+| 이름 | 타입   | 설명                     |
+| ---- | ------ | ------------------------ |
+| atp  | String | 오토 플레이 트랙킹 URL   |
+| ctp  | String | Click To Play 트랙킹 URL |
+
+
+
+## 5. 호출 샘플
+
+```
+http://covi-plat-vast.beta.covi.co.kr/vast/vast.covi?type=dev&pcode=매체사 코드&category=매체사 카테고리 코드
+```
+
+
+
+## 6. 오류 코드 목록
+
+#### E001
+
+| message  | type 값이 정의되지 않았습니다. |
+| -------- | ------------------------------ |
+| 원인     | type에 대한 정보가 누락된 경우 |
+| 해결방법 | type 정보 추가                 |
+
+
+
+#### E002
+
+| message  | pcode 값이 정의되지 않았습니다. |
+| -------- | ------------------------------- |
+| 원인     | pcode에 대한 정보가 누락된 경우 |
+| 해결방법 | pcode 정보 추가                 |
+
+
+
+#### E003
+
+| message  | 매체사 정보가 올바르지 않습니다. 담당자에게 문의해 보세요. |
+| -------- | ---------------------------------------------------------- |
+| 원인     | 컨텐츠 서버에 매체사 정보가 등록되지 않았을 경우           |
+| 해결방법 | 담당자에게 문의해서 매체사 코드 확인 후 pcode에 적용       |
+
+
+
+#### E004
+
+| message  | category 값이 정의되지 않았습니다.        |
+| -------- | ----------------------------------------- |
+| 원인     | 매체사 category에 대한 정보가 누락된 경우 |
+| 해결방법 | 매체사 category 정보 추가                 |
+
+
+
+#### E100
+
+| message  | 현재 진행중인 컨텐츠가 없습니다.      |
+| -------- | ------------------------------------- |
+| 원인     | 현재 진행중인 컨텐츠 소재가 없을 경우 |
+| 해결방법 | 담당자에게 문의                       |
+
