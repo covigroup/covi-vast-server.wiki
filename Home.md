@@ -31,6 +31,8 @@
 | age      | Integer | 나이 값을 지정합니다.                                        | 선택     |
 | adid     | String  | 안드로이드 모바일 광고 ID 값을 지정합니다.                   | 선택     |
 | dty    | String  | 디바이스 타입을 지정합니다. (a - Android, i - iOS, w - Web)  | 선택     |
+| playtype | String  | 비디오 재생 방법에 따른 Start Tracking Event Url 지정<br>atp - 자동재생 (Default)<br>ctp - 클릭투플레이 | 선택     |
+
 
 
 ## 4. 응답 데이터 포맷
