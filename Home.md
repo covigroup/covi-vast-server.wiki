@@ -66,6 +66,11 @@
                 <Tracking event="atp"></Tracking>
                 <Tracking event="ctp"></Tracking>
             </Extension>
+
+            <!-- 3. Viewable Rate -->
+            <Extension type="viewable_rate">
+                <Rate>100</Rate>
+            </Extension>
         </InLine>
     </Ad>
 </VAST>
@@ -91,6 +96,12 @@
 | ---- | ------ | ------------------------ |
 | atp  | String | 오토 플레이 트랙킹 URL   |
 | ctp  | String | Click To Play 트랙킹 URL |
+
+3. Viewable Rate
+
+| 타입    | 설명                                                         |
+| ------- | ------------------------------------------------------------ |
+| Integer | 화면 노출 비율 설정<br>(비디오 플레이어가 화면에 해당 비율이상 노출되었을때 Impression 로그 전송 및 재생 가능 조건 설정) |
 
 
 
