@@ -22,16 +22,17 @@
 
 ## 3. 요청 변수
 
-| 이름     | 타입    | 설명                                                         | 필수여부 |
-| -------- | ------- | ------------------------------------------------------------ | -------- |
-| type     | String  | 2가지 타입을 지원합니다.<br><font color="blue">dev</font> - 개발버전<br><font color="blue">prod</font> - 운영버전. 개발버전 테스트 완료 후 승인 절차를 걸쳐 승인 완료 후 사용해야 합니다. | 필수     |
-| pcode    | String  | 매체사 코드 값을 지정합니다.<br>매체사 코드 값은 담당자에게 문의하세요. | 필수     |
-| category | String  | 매체사의 카테고리 코드 값을 지정합니다.                      | 필수     |
-| gender   | String  | 성별 값을 지정합니다.                                        | 선택     |
-| age      | Integer | 나이 값을 지정합니다.                                        | 선택     |
-| adid     | String  | 안드로이드 모바일 광고 ID 값을 지정합니다.                   | 선택     |
-| dty    | String  | 디바이스 타입을 지정합니다. (a - Android, i - iOS, w - Web)  | 선택     |
-| playtype | String  | 비디오 재생 방법에 따른 Start Tracking Event Url 지정<br>atp - 자동재생 (Default)<br>ctp - 클릭투플레이 | 선택     |
+| 이름     | 타입    | 설명                                                         | 필수여부              |
+| -------- | ------- | ------------------------------------------------------------ | --------------------- |
+| type     | String  | 2가지 타입을 지원합니다.<br><font color="blue">dev</font> - 개발버전<br><font color="blue">prod</font> - 운영버전. 개발버전 테스트 완료 후 승인 절차를 걸쳐 승인 완료 후 사용해야 합니다. | <strong>필수</strong> |
+| pcode    | String  | 매체사 코드 값을 지정합니다.<br>매체사 코드 값은 담당자에게 문의하세요. | <strong>필수</strong> |
+| category | String  | 매체사의 카테고리 코드 값을 지정합니다.                      | <strong>필수</strong> |
+| dty      | String  | 디바이스 타입을 지정합니다. (a - Android, i - iOS, w - Web)  | <strong>필수</strong> |
+| browser  | Integer | OS 타겟팅을 위한 값을 지정합니다.<br>1 - PC<br>2 - Android<br>3 - iOS | <strong>필수</strong> |
+| age      | Integer | 연령을 지정. 정보가 있을시 사용합니다.                       | 선택                  |
+| gender   | String  | 성별을 지정. 정보가 있을시 사용합니다.                       | 선택                  |
+| adid     | String  | Android(또는 iOS) 모바일 광고 ID 값을 지정합니다.            | 선택                  |
+| playtype | String  | 비디오 재생 방법에 따른 Start Tracking Event Url 지정합니다.<br>atp - 자동재생 (Default)<br>ctp - 클릭투플레이 | 선택                  |
 
 
 
@@ -108,7 +109,7 @@
 ## 5. 호출 샘플
 
 ```
-http://covi-plat-vast.beta.covi.co.kr/vast/vast.covi?type=dev&pcode=매체사 코드&category=매체사 카테고리 코드
+http://covi-plat-vast.beta.covi.co.kr/vast/vast.covi?type=dev&pcode=매체사 코드&category=매체사 카테고리 코드&dty=a&playtype=atp&browser=2
 ```
 
 
