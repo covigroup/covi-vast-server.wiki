@@ -72,6 +72,11 @@
             <Extension type="viewable_rate">
                 <Rate>100</Rate>
             </Extension>
+
+            <!-- 4. Video Aspect Ratio -->
+            <Extension type="video_aspect_ratio">
+                <VideoAspectRatio>16:9</VideoAspectRatio>
+            </Extension>
         </InLine>
     </Ad>
 </VAST>
@@ -103,6 +108,12 @@
 | 타입    | 설명                                                         |
 | ------- | ------------------------------------------------------------ |
 | Integer | 화면 노출 비율 설정<br>(비디오 플레이어가 화면에 해당 비율이상 노출되었을때 Impression 로그 전송 및 재생 가능 조건 설정) |
+
+4. Video Aspect Ratio (비디오 가로세로비)
+
+| 타입   | 설명                                      |
+| ------ | ----------------------------------------- |
+| String | 비디오 가로세로비 (16:9, 9:16, 9:12, 1:1) |
 
 
 
