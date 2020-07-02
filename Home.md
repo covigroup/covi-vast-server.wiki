@@ -60,23 +60,23 @@
                     <NativeItem attr="sub_copy"></NativeItem>
                     <NativeItem attr="landing_button"></NativeItem>
                 </Extension>
-            </Extensions>
             
-            <!-- 2. 비디오 재생 방법에 따른 URL -->
-            <Extension type="play_type">
-                <Tracking event="atp"></Tracking>
-                <Tracking event="ctp"></Tracking>
-            </Extension>
+                <!-- 2. 비디오 재생 방법에 따른 URL -->
+                <Extension type="play_type">
+                    <Tracking event="atp"></Tracking>
+                    <Tracking event="ctp"></Tracking>
+                </Extension>
 
-            <!-- 3. Viewable Rate -->
-            <Extension type="viewable_rate">
-                <Rate>100</Rate>
-            </Extension>
+                <!-- 3. Viewable Rate -->
+                <Extension type="viewable_rate">
+                    <Rate>100</Rate>
+                </Extension>
 
-            <!-- 4. Video Aspect Ratio -->
-            <Extension type="video_aspect_ratio">
-                <VideoAspectRatio>16:9</VideoAspectRatio>
-            </Extension>
+                <!-- 4. Video Aspect Ratio -->
+                <Extension type="video_aspect_ratio">
+                    <VideoAspectRatio>16:9</VideoAspectRatio>
+                </Extension>
+            </Extensions>
         </InLine>
     </Ad>
 </VAST>
