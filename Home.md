@@ -76,6 +76,12 @@
                 <Extension type="video_aspect_ratio">
                     <VideoAspectRatio>16:9</VideoAspectRatio>
                 </Extension>
+
+              	<!-- 5. 캐시슬라이드용 -->
+              	<Extension type="cashslide">
+                    <ClickThrough></ClickThrough>
+                    <ClickTracking></ClickTracking>
+                </Extension>
             </Extensions>
         </InLine>
     </Ad>
@@ -115,6 +121,12 @@
 | ------ | ----------------------------------------- |
 | String | 비디오 가로세로비 (16:9, 9:16, 9:12, 1:1) |
 
+5. CashSlide용 확장
+
+| 이름          | 타입   | 설명                                                         |
+| ------------- | ------ | ------------------------------------------------------------ |
+| ClickThrough  | String | 사용자가 광고를 클릭할 때 표시할 리소스에 대한 URI를 지정    |
+| ClickTracking | String | 사용자가 광고를 클릭할 때 플레이어에서 요청할 추적 리소스를 지정 |
 
 
 ## 5. 호출 샘플
