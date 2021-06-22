@@ -64,6 +64,8 @@
                     <NativeItem attr="thumbnail"></NativeItem>
                     <NativeItem attr="sub_copy"></NativeItem>
                     <NativeItem attr="landing_button"></NativeItem>
+                    <NativeItem attr="landing_title"></NativeItem>
+  	            <NativeItem attr="end_card"></NativeItem>
                 </Extension>
             
                 <!-- 2. 비디오 재생 방법에 따른 URL -->
@@ -106,6 +108,8 @@
 | thumbnail      | String | 동영상 재생 전 포스터                                        |
 | sub_copy       | String | 콘텐츠 제목의 부제 또는 포스팅 내용외 추가 코멘트            |
 | landing_button | String | 랜딩 요소 사용 여부 (Y, N)                                   |
+| landing_title  | String | 랜딩 제목 (ex: 더알아보기, 이동하기,...)                     |
+| end_card       | String | 비디오 재생 완료후 보여주는 Image URL                        |
 
 2. 비디오 재생 방법에 따른 Url
 
